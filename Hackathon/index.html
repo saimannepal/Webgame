@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone - Play & Earn Points</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gamepad"></i>
+                <span>GameZone</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#games" class="nav-link">Games</a>
+                <a href="#redeem" class="nav-link">Redeem</a>
+                <a href="#leaderboard" class="nav-link">Leaderboard</a>
+                <div class="auth-section" id="auth-section">
+                    <a href="#login" class="nav-link login-btn">Login</a>
+                    <a href="#register" class="nav-link register-btn">Register</a>
+                </div>
+            </div>
+            <div class="user-info" id="user-info" style="display: none;">
+                <span class="points-display">
+                    <i class="fas fa-coins"></i>
+                    <span id="user-points">0</span> Points
+                </span>
+                <span class="username" id="username"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome to GameZone</h1>
+                <p>Play amazing games and earn points to redeem exciting rewards!</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>1000+</h3>
+                        <p>Active Players</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50K+</h3>
+                        <p>Points Earned</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100+</h3>
+                        <p>Rewards Redeemed</p>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="showSection('games')">Start Playing</button>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="games-section" style="display: none;">
+            <h2>Choose Your Game</h2>
+            <div class="games-grid">
+                <div class="game-card" onclick="startGame('click')">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <h3>Click Master</h3>
+                    <p>Click as fast as you can!</p>
+                    <span class="points-reward">+10 points per click</span>
+                </div>
+                <div class="game-card" onclick="startGame('memory')">
+                    <i class="fas fa-brain"></i>
+                    <h3>Memory Match</h3>
+                    <p>Match the cards and earn points!</p>
+                    <span class="points-reward">+50 points per match</span>
+                </div>
+                <div class="game-card" onclick="startGame('reaction')">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Reaction Test</h3>
+                    <p>Test your reflexes!</p>
+                    <span class="points-reward">+100 points for fast reactions</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Play Area -->
+        <section id="game-area" class="game-area" style="display: none;">
+            <div class="game-header">
+                <button class="back-btn" onclick="showSection('games')">← Back to Games</button>
+                <div class="game-info">
+                    <span id="current-game-title"></span>
+                    <span class="game-score">Score: <span id="game-score">0</span></span>
+                </div>
+            </div>
+            <div id="game-container" class="game-container">
+                <!-- Game content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Redeem Section -->
+        <section id="redeem" class="redeem-section" style="display: none;">
+            <h2>Redeem Your Points</h2>
+            <div class="user-points-display">
+                <h3>Your Points: <span id="redeem-points">0</span></h3>
+            </div>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>$5 Gift Card</h3>
+                    <p class="points-cost">500 Points</p>
+                    <button class="redeem-btn" onclick="redeemReward('gift-card-5', 500)">Redeem</button>
+                </div>
+                <div class="reward-card">
+                    <i class="fas fa-coffee"></i>
+                    <h3>Free Coffee</h3>
+                    <p class="points-cost">200 Points</p>
+                    <button class="redeem-btn" onclick="redeemReward('coffee', 200)">Redeem</button>
+                </div>
+                <div class="reward-card">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Movie Ticket</h3>
+                    <p class="points-cost">800 Points</p>
+                    <button class="redeem-btn" onclick="redeemReward('movie-ticket', 800)">Redeem</button>
+                </div>
+                <div class="reward-card">
+                    <i class="fas fa-headphones"></i>
+                    <h3>Gaming Headset</h3>
+                    <p class="points-cost">2000 Points</p>
+                    <button class="redeem-btn" onclick="redeemReward('headset', 2000)">Redeem</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="leaderboard-section" style="display: none;">
+            <h2>Leaderboard</h2>
+            <div class="leaderboard-table">
+                <div class="leaderboard-header">
+                    <span>Rank</span>
+                    <span>Player</span>
+                    <span>Points</span>
+                </div>
+                <div id="leaderboard-content">
+                    <!-- Leaderboard data will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('login-modal')">&times;</span>
+                <h2>Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit">Login</button>
+                    <p><a href="#" onclick="showForgotPassword()">Forgot Password?</a></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="register-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('register-modal')">&times;</span>
+                <h2>Register</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-username">Username:</label>
+                        <input type="text" id="register-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password:</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password:</label>
+                        <input type="password" id="register-confirm-password" required>
+                    </div>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Forgot Password Modal -->
+        <div id="forgot-password-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('forgot-password-modal')">&times;</span>
+                <h2>Reset Password</h2>
+                <form id="forgot-password-form">
+                    <div class="form-group">
+                        <label for="forgot-email">Email:</label>
+                        <input type="email" id="forgot-email" required>
+                    </div>
+                    <button type="submit">Send Reset Link</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 GameZone. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
